@@ -1,0 +1,197 @@
+{
+  "info": {
+    "name": "Insurance Policy & Claim Processing System APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8091/customers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8091",
+          "path": [
+            "customers"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Rohan\",\n  \"lastName\": \"Sharma\",\n  \"dateOfBirth\": \"1990-04-10\",\n  \"email\": \"rohan@example.com\",\n  \"mobileNumber\": \"9876543210\",\n  \"address\": \"Pune, India\",\n  \"kycStatus\": \"VERIFIED\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Calculate Premium",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8093/premium/calculate",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8093",
+          "path": [
+            "premium",
+            "calculate"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": 1,\n  \"policyType\": \"HEALTH\",\n  \"sumInsured\": 500000,\n  \"customerAge\": 35,\n  \"addOnCover\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Policy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8092/policies",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "policies"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": 1,\n  \"policyType\": \"HEALTH\",\n  \"sumInsured\": 500000,\n  \"startDate\": \"2026-01-01\",\n  \"endDate\": \"2026-12-31\",\n  \"customerAge\": 35,\n  \"addOnCover\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Register Claim",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8094/claims",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8094",
+          "path": [
+            "claims"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"policyId\": 1,\n  \"customerId\": 1,\n  \"claimType\": \"HEALTH\",\n  \"claimAmount\": 75000,\n  \"incidentDate\": \"2026-06-20\",\n  \"claimReason\": \"Hospitalization claim\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Approve Claim",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "http://localhost:8094/claims/1/approve?approvedAmount=70000&remarks=Approved&approvedBy=claim-manager",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8094",
+          "path": [
+            "claims",
+            "1",
+            "approve"
+          ],
+          "query": [
+            {
+              "key": "approvedAmount",
+              "value": "70000"
+            },
+            {
+              "key": "remarks",
+              "value": "Approved"
+            },
+            {
+              "key": "approvedBy",
+              "value": "claim-manager"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Upload Document Metadata",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8095/documents/metadata",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8095",
+          "path": [
+            "documents",
+            "metadata"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"claimId\": 1,\n  \"policyId\": 1,\n  \"documentType\": \"HOSPITAL_BILL\",\n  \"fileName\": \"hospital-bill.pdf\",\n  \"filePath\": \"/documents/claims/1/hospital-bill.pdf\",\n  \"uploadedBy\": \"claim-agent\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Claim History",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8094/claims/1/history",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8094",
+          "path": [
+            "claims",
+            "1",
+            "history"
+          ]
+        }
+      }
+    }
+  ]
+}
